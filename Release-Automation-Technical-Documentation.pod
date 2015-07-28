@@ -1,0 +1,4 @@
+=head1 Release Automation Pipeline Documentation
+
+The release automation pipeline consists of two parts
+# Release script -- organizes the order of the release and invokes
