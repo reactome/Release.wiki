@@ -27,3 +27,34 @@ Usage:
 - perl release.pl 1..5 (runs steps one through five in the pipeline)
 - perl release.pl 1..5,7..9 (runs steps one through five followed by steps seven through nine – i.e. 
 skip step six)
+
+## Modules
+
+The modules which contain the logic for the release pipeline can be located on 
+reactomerelease.oicr.on.ca:/usr/local/gkbdev/modules/GKB/Release.
+
+### Step.pm (abstract class using Moose)
+
+The logic for a generic release step can be found in the Step.pm file.  
+
+### “Release Step”.pm (concrete class using Moose extending Step.pm)
+
+These modules inherit from the Step.pm module and override the “run_commands” method to include 
+the UNIX commands and calls to scripts necessary to run a particular step (e.g. UniProtUpdate.pm).
+These modules can be found on reactomerelease.oicr.on.ca:/usr/local/gkbdev/modules/GKB/Release/Steps
+
+**Attributes**
+Overrides to any of the attributes in Step.pm to be specific for a particular step
+
+**Method**
+Run_commands (overridden)
+- Commands to be run for the specific step
+
+### Config.pm
+This module exports configuration variables to all other modules in the release pipeline.  
+See https://github.com/reactome/Release/blob/master/modules/GKB/Release/Config.pm for more details and source code
+
+### Utils.pm
+
+This module exports useful subroutines for preparing and running the release pipeline.   
+See https://github.com/reactome/Release/blob/master/modules/GKB/Release/Utils.pm
